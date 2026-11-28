@@ -338,7 +338,9 @@ async function sendMessage(ctx) {
           if (hasText) {
             options.caption = text; 
           } else if (keyboard) {
-            options.caption = `📎 <b>Вам прислали файлы</b>`;
+            options.caption = `💬 <b>Сообщение от заказчика</b>\n` +
+            `🆔 <b>Номер заказа:</b> №${composer.orderNumber}\n` +
+            `👤 <b>Заказчик:</b> ${escapeHtml(ctx.from.username ? '@' + ctx.from.username : ctx.from.first_name)}${composer.text ? '\n\n' + escapeHtml(composer.text) : ''}`
           }
         }
         
